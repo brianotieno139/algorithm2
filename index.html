@@ -1,0 +1,97 @@
+problem 1
+
+sumOnly ← 0
+// First pass: every A[i] not found in B[]
+for i from 0 to n–1 do
+  found ← false
+  for j from 0 to m–1 do
+    if A[i] = B[j] then
+      found ← true
+      break inner j‑loop
+    end if
+  end for
+  if not found then
+    sumOnly ← sumOnly + A[i]
+  end if
+end for
+
+// Second pass: every B[j] not found in A[]
+for j from 0 to m–1 do
+  found ← false
+  for i from 0 to n–1 do
+    if B[j] = A[i] then
+      found ← true
+      break inner i‑loop
+    end if
+  end for
+  if not found then
+    sumOnly ← sumOnly + B[j]
+  end if
+end for
+
+Print sumOnly
+sumOnly ← 0
+i ← 0; j ← 0
+while (i < n and j < m) do
+  if A[i] < B[j] then
+    sumOnly ← sumOnly + A[i]
+    i ← i + 1
+  else if B[j] < A[i] then
+    sumOnly ← sumOnly + B[j]
+    j ← j + 1
+  else
+    // A[i] == B[j], skip common
+    i ← i + 1
+    j ← j + 1
+  end if
+end while
+// Add any leftovers
+while i < n do
+  sumOnly ← sumOnly + A[i]; i ← i + 1
+end while
+while j < m do
+  sumOnly ← sumOnly + B[j]; j ← j + 1
+end while
+
+Print sumOnly
+
+
+problem 2
+procedure dot_product(v1[0…d–1], v2[0…d–1], d, ps by reference)
+  ps ← 0
+  for i from 0 to d–1 do
+    ps ← ps + v1[i] * v2[i]
+  end for
+end procedure
+
+// Main part
+input integer n
+for k from 1 to n do
+  read v1_k[ ], v2_k[ ]  // each array of length d
+  declare ps
+  dot_product(v1_k, v2_k, d, ps)
+  if ps = 0 then
+    print "Pair", k, "are orthogonal"
+  else
+    print "Pair", k, "not orthogonal; dot =", ps
+  end if
+end for
+function dot_product(v1[0…d–1], v2[0…d–1], d) returns real
+  local sum ← 0
+  for i from 0 to d–1 do
+    sum ← sum + v1[i] * v2[i]
+  end for
+  return sum
+end function
+
+// Main part
+input integer n
+for k from 1 to n do
+  read v1_k[ ], v2_k[ ]  // length d
+  ps ← dot_product(v1_k, v2_k, d)
+  if ps = 0 then
+    print "Pair", k, "are orthogonal"
+  else
+    print "Pair", k, "not orthogonal; dot =", ps
+  end if
+end for
